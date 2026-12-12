@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2026.1 (64-bit)
+# SW Build 6511674 on Tue Jun 16 11:02:23 MDT 2026
+# IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+# SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+# Start of session at: Sat Dec 12 13:33:16 2026
+# Process ID         : 22220
+# Current directory  : C:/Users/alexv/Documents/GitHub/SED_G31_VHDL/Ascensor/Ascensor.runs/synth_1
+# Command line       : vivado.exe -log sincronizador.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source sincronizador.tcl
+# Log file           : C:/Users/alexv/Documents/GitHub/SED_G31_VHDL/Ascensor/Ascensor.runs/synth_1/sincronizador.vds
+# Journal file       : C:/Users/alexv/Documents/GitHub/SED_G31_VHDL/Ascensor/Ascensor.runs/synth_1\vivado.jou
+# Running On         : Alejandro
+# Platform           : Windows 11
+# Operating System   : 26300
+# Processor Detail   : Intel(R) Core(TM) 5 120U
+# CPU Frequency      : 2496 MHz
+# CPU Physical cores : 10
+# CPU Logical cores  : 12
+# Host memory        : 16803 MB
+# Swap memory        : 1073 MB
+# Total Virtual      : 17876 MB
+# Available Virtual  : 8342 MB
+#-----------------------------------------------------------
+source sincronizador.tcl -notrace
