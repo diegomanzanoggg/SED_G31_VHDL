@@ -3,7 +3,7 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 
--- Devuelve ERROR_SENSOR a '1' si hay mas de dos sensores activos, en cuanto vuelve a haber 
+-- Devuelve ERROR_SENSOR a '1' si hay mas de un sensore activos, en cuanto vuelve a haber 
 -- solo uno activo se quita la señal de error y tmb puedes quitar la señal de error con reseet
 -- aunque haya dos sensores activos, eso hay que hacer algo
 
@@ -24,7 +24,7 @@ begin
         variable count : integer range 0 to 4;
     begin
         if rising_edge(CLK) then
-            if RESET = '1' then
+            if RESET = '0' then
                 ERROR_SENSOR <= '0';
             else
                 -- Cuenta cuántos sensores están a '1' en este ciclo
