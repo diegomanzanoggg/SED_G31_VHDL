@@ -78,10 +78,21 @@ architecture Behavioral of top is
             PUERTA : out std_logic_vector(1 downto 0)
         );
     end component;
+    
+    component antirrebotes
+    generic (
+        CICLOS_ESTABLES : positive := 2000000
+    );
+    port (
+        CLK     : in  std_logic;
+        SYNC_IN : in  std_logic;
+        DEB_OUT : out std_logic
+    );
+end component;
 
     -- Signals
     signal piso_sync      : std_logic_vector(3 downto 0);
-    -- signal piso_deb    : std_logic_vector(3 downto 0); -- para el antirrebotes
+    signal piso_deb       : std_logic_vector(3 downto 0); -- para el antirrebotes
     signal piso_edge      : std_logic_vector(3 downto 0);
     signal piso_filtrado  : std_logic_vector(3 downto 0);
     signal sensor_sync    : std_logic_vector(3 downto 0);
@@ -104,13 +115,22 @@ begin
                 SYNC_OUT => piso_sync(i)
             );
 
-        -- Aquí irá el antirrebotes: recibe piso_sync(i) y saca piso_deb(i)
+        -- Filtra los rebotes del pulsador antes de detectar el flanco
+    filtrar_rebotes : antirrebotes
+        generic map (
+            CICLOS_ESTABLES => 2000000
+        )
+        port map (
+            CLK     => clk,
+            SYNC_IN => piso_sync(i),
+            DEB_OUT => piso_deb(i)
+        );
 
         guardar_flanco : detector_flanco
             port map (
                 CLK     => clk,
                 SYNC_IN => piso_sync(i), 
-                EDGE    => piso_edge(i)
+                EDGE    => piso_deb(i)
             );
     end generate;
 
