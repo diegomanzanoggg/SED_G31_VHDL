@@ -129,8 +129,8 @@ begin
         guardar_flanco : detector_flanco
             port map (
                 CLK     => clk,
-                SYNC_IN => piso_sync(i), 
-                EDGE    => piso_deb(i)
+                SYNC_IN => piso_deb(i), 
+                EDGE    => piso_edge(i)
             );
     end generate;
 
